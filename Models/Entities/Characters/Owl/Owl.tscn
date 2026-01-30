@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d3hghubuu0c7q"]
+
+[ext_resource type="Script" uid="uid://cp1gcahvs2lti" path="res://Models/Entities/Characters/Owl/Owl.gd" id="1_pin2j"]
+[ext_resource type="Script" uid="uid://bhe8cjps00ik1" path="res://Models/NexusModularSystem/Shards/Movement/Movement3DShardData.gd" id="2_m65wt"]
+
+[sub_resource type="Resource" id="Resource_v3nvq"]
+script = ExtResource("2_m65wt")
+metadata/_custom_type_script = "uid://bhe8cjps00ik1"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pin2j"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pin2j"]
+
+[node name="Owl" type="CharacterBody3D" unique_id=871436677 node_paths=PackedStringArray("P_EntityCollision")]
+script = ExtResource("1_pin2j")
+P_EnableMovementFeature = true
+P_MovementShardData = SubResource("Resource_v3nvq")
+P_EnableControllerShard = true
+P_EntityCollision = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://cp1gcahvs2lti"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1728143865]
+shape = SubResource("CapsuleShape3D_pin2j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1601746269]
+mesh = SubResource("CapsuleMesh_pin2j")

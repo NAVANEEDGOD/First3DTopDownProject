@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d3hghubuu0c7q"]
+
+[ext_resource type="Script" uid="uid://cp1gcahvs2lti" path="res://Models/Entities/Characters/Owl/Owl.gd" id="1_pin2j"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pin2j"]
+
+[node name="Owl" type="CharacterBody3D" unique_id=871436677]
+script = ExtResource("1_pin2j")
+metadata/_custom_type_script = "uid://cp1gcahvs2lti"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1728143865]
+shape = SubResource("CapsuleShape3D_pin2j")

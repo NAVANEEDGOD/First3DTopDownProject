@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://mxqiqamf10ii"]
+
+[ext_resource type="Script" uid="uid://dh75idbq8m6e0" path="res://Models/Entities/Characters/CharacterStateMachine.gd" id="1_pmpoe"]
+
+[node name="CharacterStateMachine" type="LimboHSM" unique_id=1975471445]
+script = ExtResource("1_pmpoe")
+
+[node name="Spawn" type="LimboState" parent="." unique_id=252967091]
+
+[node name="Idle" type="LimboState" parent="." unique_id=1745773806]
+
+[node name="MoveWalk" type="LimboState" parent="." unique_id=1006236037]
+
+[node name="MoveRun" type="LimboState" parent="." unique_id=1262811086]
+
+[node name="Jump" type="LimboState" parent="." unique_id=757836734]
+
+[node name="Crouch" type="LimboState" parent="." unique_id=729226097]
+
+[node name="Death" type="LimboState" parent="." unique_id=351565035]
+
+[node name="ReSpawn" type="LimboState" parent="." unique_id=1612877074]

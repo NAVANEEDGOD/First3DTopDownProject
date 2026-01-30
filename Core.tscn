@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b5strypfdpssi"]
+
+[ext_resource type="PackedScene" uid="uid://c7pnxdagt4t43" path="res://World.tscn" id="1_vsfee"]
+
+[node name="Core" type="Node" unique_id=465371075]
+
+[node name="UI" type="Control" parent="." unique_id=1381516526]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="World" parent="." unique_id=887301927 instance=ExtResource("1_vsfee")]

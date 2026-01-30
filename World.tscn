@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c7pnxdagt4t43"]
+
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_bcbcq"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_js7pq"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_eu7l1"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_js7pq"]
+[ext_resource type="PackedScene" uid="uid://d3hghubuu0c7q" path="res://Models/Entities/Characters/Owl/Owl.tscn" id="5_eu7l1"]
+
+[sub_resource type="Resource" id="Resource_dwkn5"]
+script = ExtResource("3_eu7l1")
+
+[sub_resource type="Resource" id="Resource_eu7l1"]
+script = ExtResource("4_js7pq")
+size = 9.703
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p1v5b"]
+size = Vector2(3.895, 3.565)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_eu7l1"]
+points = PackedVector3Array(-1.9475, 0, -1.7825, -1.9475, 0, 1.7825, 1.9475, 0, -1.7825, 1.9475, 0, 1.7825)
+
+[node name="World" type="Node3D" unique_id=887301927]
+
+[node name="HostCamera" type="Camera3D" parent="." unique_id=1069790127]
+transform = Transform3D(0.49999997, 0.61237246, -0.61237246, 0, 0.70710677, 0.70710677, 0.86602545, -0.35355335, 0.35355335, -1.0329077, 4.129167, 0.5724554)
+top_level = true
+size = 9.703
+
+[node name="PhantomCameraHost" type="Node" parent="HostCamera" unique_id=2118551104]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("1_bcbcq")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="MainCamera" type="Node3D" parent="." unique_id=961374448]
+transform = Transform3D(0.49999997, 0.61237246, -0.61237246, 0, 0.70710677, 0.70710677, 0.86602545, -0.35355335, 0.35355335, -1.0329077, 4.129167, 0.5724554)
+script = ExtResource("2_js7pq")
+tween_resource = SubResource("Resource_dwkn5")
+camera_3d_resource = SubResource("Resource_eu7l1")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=514583976]
+mesh = SubResource("PlaneMesh_p1v5b")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=289110881]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1850438651]
+shape = SubResource("ConvexPolygonShape3D_eu7l1")
+
+[node name="Owl" parent="." unique_id=871436677 instance=ExtResource("5_eu7l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7685676, 0)
